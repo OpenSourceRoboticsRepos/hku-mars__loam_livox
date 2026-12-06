@@ -119,7 +119,8 @@ Comparison with the paper:
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2020/repos/hku-mars__loam_livox
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/hku-mars__loam_livox.git
+cd hku-mars__loam_livox
 docker build --progress=plain -t osrr/hku-mars__loam_livox:demo .
 mkdir -p data   # loop_simple.bag is downloaded here on first run (gdown, 261 MB)
 docker run --rm --name osrr_loamlivox -v $PWD/data:/data osrr/hku-mars__loam_livox:demo
