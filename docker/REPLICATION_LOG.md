@@ -4,23 +4,23 @@ year: 2020
 repo: hku-mars__loam_livox
 url: https://github.com/hku-mars/loam_livox
 commit: 10778e4
-paper: Loam livox: A fast, robust, high-precision LiDAR odometry and mapping package for LiDARs of small FoV
+paper: "Loam livox: A fast, robust, high-precision LiDAR odometry and mapping package for LiDARs of small FoV"
 languages: C++
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/fetch_bag.sh, docker/recorder.py
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded README sample loop_simple.bag (Livox Mid-40, 261 MB, 81 s, 1631 scans; Google Drive via gdown)
 demo: launch/rosbag_loop_simple.launch rviz:=false (scanRegistration + laserMapping with loop closure) on the whole loop_simple.bag at 0.5x; records odometry, keyframes, loop closures, per-scan mapping time, map size
 run_command: docker build --progress=plain -t osrr/hku-mars__loam_livox:demo . && docker run --rm --name osrr_loamlivox -v $PWD/data:/data osrr/hku-mars__loam_livox:demo
 result: partial
-result_detail: loop_simple.bag: 4834 mapped sub-frames, 45 keyframes, 1 loop closure accepted (5 candidates), mapping 16.1 ms mean / 40.6 ms p95 per frame (paper 35.7 ms single-thread i7-9700K), start-end gap of the odometry 2.6 m on a ~69 m loop; flaky: 1 of 3 default runs hung mid-bag (upstream threading bug) (reviewer: partial because the sample bag has no ground truth, so the precision claim is unchecked, and 1 of 3 default runs stalls on an upstream threading bug)
-fixes: OpenCV 4: opencv/cv.h -> opencv2/opencv.hpp and CV_CAP_PROP_* -> cv::CAP_PROP_* (image copy only); uninitialised Livox_laser::m_last_maximum_time_stamp initialised to 0 (otherwise odometry intermittently stuck at origin); bags played in wall time without use_sim_time/--clock (sim clock makes sub-frame stamps collide -> use-after-free SIGSEGV in laserMapping); playback at 0.5x (no loop accepted at 1.0x)
+result_detail: "loop_simple.bag: 4834 mapped sub-frames, 45 keyframes, 1 loop closure accepted (5 candidates), mapping 16.1 ms mean / 40.6 ms p95 per frame (paper 35.7 ms single-thread i7-9700K), start-end gap of the odometry 2.6 m on a ~69 m loop; flaky: 1 of 3 default runs hung mid-bag (upstream threading bug) (reviewer: partial because the sample bag has no ground truth, so the precision claim is unchecked, and 1 of 3 default runs stalls on an upstream threading bug)"
+fixes: "OpenCV 4: opencv/cv.h -> opencv2/opencv.hpp and CV_CAP_PROP_* -> cv::CAP_PROP_* (image copy only); uninitialised Livox_laser::m_last_maximum_time_stamp initialised to 0 (otherwise odometry intermittently stuck at origin); bags played in wall time without use_sim_time/--clock (sim clock makes sub-frame stamps collide -> use-after-free SIGSEGV in laserMapping); playback at 0.5x (no loop accepted at 1.0x)"
 image_size: 4.41 GB
 build_minutes: 7
 work_minutes: 125
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
